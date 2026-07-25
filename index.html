@@ -3,168 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday</title>
+<title>Happy Birthday</title>
 
 <style>
 body {
-  margin: 0;
-  font-family: 'Georgia', serif;
-  background: #fdf2f5;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('1000458269.png') no-repeat center/cover;
 }
 
-/* Card */
-.card {
-  width: 360px;
-  height: 650px;
-  background: #fff;
-  border-radius: 20px;
-  text-align: center;
-  padding: 15px;
-  position: relative;
-  overflow: hidden;
+/* Overlay for readability */
+.overlay {
+    background: rgba(255,255,255,0.6);
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
 }
 
-/* Floral Sketch Background (same feel) */
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url('https://i.ibb.co/3kQ0K7x/floral-bg.png');
-  background-size: cover;
-  opacity: 0.25;
-  z-index: 0;
+/* Heading */
+h1 {
+    color: #5c7fa3;
+    font-size: 42px;
+    font-weight: 500;
 }
 
-/* Content above bg */
-.card * {
-  position: relative;
-  z-index: 1;
+/* Photo Frame */
+.photo-frame {
+    width: 260px;
+    height: 260px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 6px solid #d6e6f7;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
 }
 
-/* Title */
-.title {
-  font-size: 28px;
-  color: #ff5e78;
-  margin-top: 10px;
-}
-
-/* Photo */
-.photo-box {
-  width: 100%;
-  height: 200px;
-  background: #eee;
-  border-radius: 15px;
-  margin-top: 20px;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.photo-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-input {
-  display: none;
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* Message */
 .message {
-  margin-top: 20px;
-  font-size: 18px;
-  color: #444;
+    max-width: 90%;
+    margin: auto;
+    color: #2c3e50;
+    font-size: 15px;
+    line-height: 1.6;
 }
 
 /* Heart */
 .heart {
-  font-size: 40px;
-  color: blue;
-  margin-top: 20px;
-  cursor: pointer;
+    font-size: 45px;
+    margin: 20px;
+    cursor: pointer;
 }
 
 /* Video */
-.video-box {
-  display: none;
-  margin-top: 10px;
+#videoSection {
+    display: none;
+    margin-top: 10px;
 }
 
 video {
-  width: 100%;
-  border-radius: 10px;
+    width: 90%;
+    max-width: 350px;
+    border-radius: 15px;
 }
 </style>
-
 </head>
+
 <body>
 
-<div class="card">
+<div class="overlay">
 
-  <!-- Title -->
-  <div class="title">🎉 Happy Birthday 🎉</div>
+    <h1>Happy Birthday</h1>
 
-  <!-- Photo Upload -->
-  <label for="photoUpload">
-    <div class="photo-box">
-      <img id="photoPreview" src="https://via.placeholder.com/350x200?text=Tap+to+Add+Photo">
+    <!-- PHOTO -->
+    <div class="photo-frame">
+        <img id="photoPreview" src="https://picsum.photos/300">
     </div>
-  </label>
-  <input type="file" id="photoUpload" accept="image/*">
 
-  <!-- EXACT MESSAGE -->
-  <div class="message">
-    Happiest Birthday To The Most Precious Person In My Life🩷....
-    You are my everything and I'm so lucky to have you in my Life 🧿.....
-    Thank you for being My Partner , My Best Friend , My Safest Place and My Greatest Joy 🥂...
-    ..May this birthday be filled with all the happiness you bring into my world every day🎀.....
-    You will always gonna be my kuchi puchi puuu🍑💨... 
-    I love youu Zee ❤️
-  </div>
+    <input type="file" accept="image/*" onchange="loadPhoto(event)">
 
-  <!-- Video Upload -->
-  <label for="videoUpload">
-    <div class="heart">💙<br><span style="font-size:14px;">Tap Here</span></div>
-  </label>
-  <input type="file" id="videoUpload" accept="video/*">
+    <!-- MESSAGE (EXACT SAME) -->
+    <div class="message">
+        Happiest Birthday To The Most Precious Person In My Life🩷....You are my everything and I'm so lucky to have you in my Life 🧿.....Thank you for being My Partner , My Best Friend , My Safest Place and My Greatest Joy 🥂.....May this birthday be filled with all the happiness you bring into my world every day🎀.....You will always gonna be my kuchi puchi puuu🍑💨... I love youu Zee ❤️
+    </div>
 
-  <!-- Video Show -->
-  <div class="video-box" id="videoBox">
-    <video id="videoPlayer" controls></video>
-  </div>
+    <!-- BLUE HEART -->
+    <div class="heart" onclick="toggleVideo()">💙</div>
+
+    <!-- VIDEO -->
+    <div id="videoSection">
+        <video id="videoPlayer" controls></video>
+        <br><br>
+        <input type="file" accept="video/*" onchange="loadVideo(event)">
+    </div>
 
 </div>
 
 <script>
+function loadPhoto(event) {
+    document.getElementById('photoPreview').src = URL.createObjectURL(event.target.files[0]);
+}
 
-/* Photo */
-document.getElementById("photoUpload").addEventListener("change", function(e) {
-  const file = e.target.files[0];
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = function(event) {
-      document.getElementById("photoPreview").src = event.target.result;
-    }
-    reader.readAsDataURL(file);
-  }
-});
+function toggleVideo() {
+    const vid = document.getElementById('videoSection');
+    vid.style.display = (vid.style.display === 'block') ? 'none' : 'block';
+}
 
-/* Video */
-document.getElementById("videoUpload").addEventListener("change", function(e) {
-  const file = e.target.files[0];
-  if (file) {
-    const url = URL.createObjectURL(file);
-    const player = document.getElementById("videoPlayer");
-    player.src = url;
-    document.getElementById("videoBox").style.display = "block";
-  }
-});
-
+function loadVideo(event) {
+    const video = document.getElementById('videoPlayer');
+    video.src = URL.createObjectURL(event.target.files[0]);
+}
 </script>
 
 </body>
-  </html>
+          </html>
