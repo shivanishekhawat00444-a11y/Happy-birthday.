@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* 🎀 Banner Design */
+.banner {
+  display: inline-block;
+  background: #ff4d6d;
+  padding: 15px 40px;
+  font-size: 35px;
+  font-weight: bold;
+  border-radius: 50px;
+  margin-top: 30px;
+  box-shadow: 0 0 20px rgba(255,255,255,0.7);
+  position: relative;
+}
+
+/* Ribbon sides */
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: #c9184a;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.banner::before {
+  left: -10px;
+}
+
+.banner::after {
+  right: -10px;
+}
+
+/* Photo */
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 15px #fff;
+}
+
+/* Message */
+.message {
+  margin: 20px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Arrow */
+.arrow {
+  font-size: 40px;
+  cursor: pointer;
+  margin-top: 30px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.5; }
+}
+
+/* 💕 Floating Hearts */
+.heart {
+  position: absolute;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-800px) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎂 Banner -->
+<div class="banner">🎉 Happy Birthday My Love 🎂</div>
+
+<img src="YOUR_IMAGE_LINK_HERE" alt="Birthday Photo">
+
+<div class="message">
+  Happy Birthday my jaan ❤️<br><br>
+  Tum meri life ka sabse special part ho 💖<br>
+  I wish tumhe duniya ki saari khushiyan mile 🥺✨<br>
+  Love you forever 💕
+</div>
+
+<div class="arrow" onclick="openVideo()">➡️</div>
+
+<script>
+function openVideo() {
+  window.open("YOUR_VIDEO_LINK_HERE", "_blank");
+}
+
+/* Hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+  </html>
