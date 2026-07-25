@@ -2,140 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Happy Birthday ❤️</title>
+<title>Happy Birthday 💙</title>
 
 <style>
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Comic Sans MS', cursive;
   text-align: center;
-  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-  color: #fff;
-  overflow: hidden;
+  font-family: 'Segoe UI', cursive;
+  background: linear-gradient(180deg, #dbeafe, #f0f9ff);
 }
 
-/* 🎀 Banner Design */
-.banner {
-  display: inline-block;
-  background: #ff4d6d;
-  padding: 15px 40px;
-  font-size: 35px;
-  font-weight: bold;
-  border-radius: 50px;
-  margin-top: 30px;
-  box-shadow: 0 0 20px rgba(255,255,255,0.7);
-  position: relative;
-}
-
-/* Ribbon sides */
-.banner::before,
-.banner::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 20px;
-  height: 20px;
-  background: #c9184a;
-  transform: translateY(-50%) rotate(45deg);
-}
-
-.banner::before {
-  left: -10px;
-}
-
-.banner::after {
-  right: -10px;
-}
-
-/* Photo */
-img {
-  width: 250px;
-  border-radius: 20px;
-  margin-top: 20px;
-  box-shadow: 0 0 15px #fff;
-}
-
-/* Message */
-.message {
-  margin: 20px;
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-/* Arrow */
-.arrow {
+/* 🎂 Heading */
+.title {
   font-size: 40px;
-  cursor: pointer;
+  font-weight: bold;
+  color: #1e3a8a;
   margin-top: 30px;
-  animation: blink 1s infinite;
 }
 
-@keyframes blink {
-  50% { opacity: 0.5; }
+/* 🖼️ Photo Frame */
+.frame {
+  width: 260px;
+  height: 300px;
+  background: white;
+  margin: 20px auto;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* 💕 Floating Hearts */
+.frame img {
+  width: 90%;
+  border-radius: 15px;
+}
+
+/* 💌 Message */
+.message {
+  width: 85%;
+  margin: auto;
+  font-size: 18px;
+  color: #1e3a8a;
+  line-height: 1.6;
+}
+
+/* 💙 Heart Button */
+.heart-btn {
+  margin-top: 30px;
+  font-size: 20px;
+  cursor: pointer;
+  color: white;
+  background: #2563eb;
+  padding: 15px 25px;
+  border-radius: 50px;
+  display: inline-block;
+  box-shadow: 0 0 15px rgba(37,99,235,0.6);
+}
+
+/* ❤️ Floating hearts */
 .heart {
   position: absolute;
   bottom: -10px;
-  font-size: 20px;
+  font-size: 18px;
   animation: floatUp 5s linear infinite;
 }
 
 @keyframes floatUp {
-  0% {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-800px) scale(1.5);
-    opacity: 0;
-  }
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-800px); opacity:0;}
 }
 </style>
 </head>
 
 <body>
 
-<!-- 🎂 Banner -->
-<div class="banner">🎉 Happy Birthday My Love 🎂</div>
+<div class="title">🎉 Happy Birthday 🎂</div>
 
-<img src="YOUR_IMAGE_LINK_HERE" alt="Birthday Photo">
-
-<div class="message">
-  Happy Birthday my jaan ❤️<br><br>
-  Tum meri life ka sabse special part ho 💖<br>
-  I wish tumhe duniya ki saari khushiyan mile 🥺✨<br>
-  Love you forever 💕
+<!-- Photo Frame -->
+<div class="frame">
+  <img src="https://via.placeholder.com/200" alt="photo">
 </div>
 
-<div class="arrow" onclick="openVideo()">➡️</div>
+<!-- Message -->
+<div class="message">
+Happiest Birthday To The Most Precious Person In My Life🩷....<br>
+You are my everything and I'm so lucky to have you in my Life 🧿.....<br>
+Thank you for being My Partner , My Best Friend , My Safest Place and My Greatest Joy 🥂.....<br>
+May this birthday be filled with all the happiness you bring into my world every day🎀.....<br>
+You will always gonna be my kuchi puchi puuu🍑💨...<br>
+I love youu Zee ❤️
+</div>
+
+<!-- 💙 Tap Heart -->
+<div class="heart-btn" onclick="openVideo()">💙 Tap Here</div>
 
 <script>
 function openVideo() {
-  window.open("YOUR_VIDEO_LINK_HERE", "_blank");
+  window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
 }
 
-/* Hearts */
+/* Floating hearts */
 function createHeart() {
   const heart = document.createElement("div");
   heart.classList.add("heart");
-  heart.innerHTML = "❤️";
-
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
-  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
-
+  heart.innerHTML = "💙";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20+10)+"px";
   document.body.appendChild(heart);
 
-  setTimeout(() => {
-    heart.remove();
-  }, 5000);
+  setTimeout(()=>{heart.remove();},5000);
 }
-
-setInterval(createHeart, 300);
+setInterval(createHeart, 400);
 </script>
 
 </body>
-  </html>
+</html>
