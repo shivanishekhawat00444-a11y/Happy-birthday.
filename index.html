@@ -2,120 +2,155 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Happy Birthday 💙</title>
+<title>Happy Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
 
 <style>
 body {
   margin: 0;
-  padding: 0;
-  text-align: center;
-  font-family: 'Segoe UI', cursive;
-  background: linear-gradient(180deg, #dbeafe, #f0f9ff);
-}
-
-/* 🎂 Heading */
-.title {
-  font-size: 40px;
-  font-weight: bold;
-  color: #1e3a8a;
-  margin-top: 30px;
-}
-
-/* 🖼️ Photo Frame */
-.frame {
-  width: 260px;
-  height: 300px;
-  background: white;
-  margin: 20px auto;
-  border-radius: 20px;
-  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  background: #eef3f7;
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 
-.frame img {
-  width: 90%;
-  border-radius: 15px;
+.card {
+  width: 380px;
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f4f8fb, #e3edf5);
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  box-sizing: border-box;
 }
 
-/* 💌 Message */
+.banner {
+  text-align: center;
+  font-family: 'Great Vibes';
+  font-size: 38px;
+  color: #4a6c85;
+  margin-top: 10px;
+  border-bottom: 1px solid #c7d7e5;
+  padding-bottom: 10px;
+}
+
+.photo {
+  width: 230px;
+  height: 260px;
+  margin: 25px auto;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .message {
-  width: 85%;
-  margin: auto;
-  font-size: 18px;
-  color: #1e3a8a;
-  line-height: 1.6;
+  font-family: 'Poppins';
+  color: #4f6f86;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: center;
+  margin-top: 15px;
 }
 
-/* 💙 Heart Button */
-.heart-btn {
-  margin-top: 30px;
-  font-size: 20px;
+.tap {
+  margin: 25px auto;
+  text-align: center;
+  padding: 10px 18px;
+  width: fit-content;
+  border-radius: 20px;
+  border: 1px solid #4a6c85;
+  color: #4a6c85;
   cursor: pointer;
-  color: white;
-  background: #2563eb;
-  padding: 15px 25px;
-  border-radius: 50px;
-  display: inline-block;
-  box-shadow: 0 0 15px rgba(37,99,235,0.6);
+  font-size: 14px;
 }
 
-/* ❤️ Floating hearts */
-.heart {
+.cloud {
   position: absolute;
-  bottom: -10px;
-  font-size: 18px;
-  animation: floatUp 5s linear infinite;
+  width: 100px;
+  opacity: 0.4;
+  animation: moveCloud 50s linear infinite;
+}
+
+.cloud1 { top: 60px; left: -120px; }
+.cloud2 { top: 140px; left: -180px; animation-duration: 70s; }
+
+.balloon {
+  position: absolute;
+  width: 40px;
+  height: 55px;
+  background: #c7dff2;
+  border-radius: 50%;
+  bottom: -60px;
+  animation: floatUp 12s ease-in-out infinite;
+}
+
+.balloon::after {
+  content: "";
+  width: 1px;
+  height: 30px;
+  background: #9bb8cc;
+  position: absolute;
+  left: 50%;
+  top: 55px;
+}
+
+.b1 { left: 20%; }
+.b2 { left: 70%; animation-delay: 4s; }
+
+@keyframes moveCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(600px); }
 }
 
 @keyframes floatUp {
-  0% {transform: translateY(0); opacity:1;}
-  100% {transform: translateY(-800px); opacity:0;}
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-400px); }
+  100% { transform: translateY(0); }
 }
 </style>
 </head>
 
 <body>
 
-<div class="title">🎉 Happy Birthday 🎂</div>
+<div class="card">
 
-<!-- Photo Frame -->
-<div class="frame">
-  <img src="https://via.placeholder.com/200" alt="photo">
+  <img src="https://i.imgur.com/3ZQ3Z4K.png" class="cloud cloud1">
+  <img src="https://i.imgur.com/3ZQ3Z4K.png" class="cloud cloud2">
+
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+
+  <div class="banner">Happy Birthday</div>
+
+  <div class="photo">
+    <img src="YOUR_PHOTO_LINK">
+  </div>
+
+  <!-- YOUR EXACT MESSAGE -->
+  <div class="message">
+    Happiest Birthday To The Most Precious Person In My Life🩷....<br>
+    You are my everything and I'm so lucky to have you in my Life 🧿.....<br>
+    Thank you for being My Partner , My Best Friend , My Safest Place and My Greatest Joy 🥂.....<br>
+    May this birthday be filled with all the happiness you bring into my world every day🎀.....<br>
+    You will always gonna be my kuchi puchi puuu🍑💨...<br>
+    I love youu Zee ❤️
+  </div>
+
+  <div class="tap" onclick="openLink()">Tap Here</div>
+
 </div>
-
-<!-- Message -->
-<div class="message">
-Happiest Birthday To The Most Precious Person In My Life🩷....<br>
-You are my everything and I'm so lucky to have you in my Life 🧿.....<br>
-Thank you for being My Partner , My Best Friend , My Safest Place and My Greatest Joy 🥂.....<br>
-May this birthday be filled with all the happiness you bring into my world every day🎀.....<br>
-You will always gonna be my kuchi puchi puuu🍑💨...<br>
-I love youu Zee ❤️
-</div>
-
-<!-- 💙 Tap Heart -->
-<div class="heart-btn" onclick="openVideo()">💙 Tap Here</div>
 
 <script>
-function openVideo() {
-  window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
+function openLink(){
+  window.open("YOUR_VIDEO_LINK","_blank");
 }
-
-/* Floating hearts */
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.classList.add("heart");
-  heart.innerHTML = "💙";
-  heart.style.left = Math.random()*100 + "vw";
-  heart.style.fontSize = (Math.random()*20+10)+"px";
-  document.body.appendChild(heart);
-
-  setTimeout(()=>{heart.remove();},5000);
-}
-setInterval(createHeart, 400);
 </script>
 
 </body>
-</html>
+    </html>
